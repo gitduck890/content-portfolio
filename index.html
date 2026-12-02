@@ -67,6 +67,89 @@
       .grid-short video {
         aspect-ratio: 9/16;
       }
+      .grid-short iframe {
+        display: block;
+        width: 100%;
+        aspect-ratio: 9/16;
+        border: 0;
+        background: #080809;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .portfolio-head {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-top: 42px;
+      }
+      .portfolio-head h2 {
+        margin: 0;
+      }
+      .menu-btn {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 5px;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        border: 1px solid #30323a;
+        border-radius: 8px;
+        background: #191a20;
+        cursor: pointer;
+      }
+      .menu-btn span {
+        display: block;
+        width: 20px;
+        height: 2px;
+        border-radius: 2px;
+        background: #f5f5f5;
+      }
+      .menu-btn:focus-visible,
+      .menu-list button:focus-visible {
+        outline: 3px solid #fff;
+        outline-offset: 3px;
+      }
+      .menu-list {
+        position: absolute;
+        top: calc(100% + 8px);
+        left: 0;
+        z-index: 10;
+        width: min(340px, 90vw);
+        margin: 0;
+        padding: 6px;
+        list-style: none;
+        border: 1px solid #30323a;
+        border-radius: 12px;
+        background: #191a20;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      }
+      .menu-list button {
+        display: block;
+        width: 100%;
+        padding: 12px 14px;
+        border: 0;
+        border-radius: 8px;
+        background: none;
+        color: #f5f5f5;
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+      }
+      .menu-list button:hover,
+      .menu-list button[aria-current="true"] {
+        background: #272932;
+        color: #a9c7ff;
+      }
+      .cta {
+        margin: 0;
+        color: #f5f5f5;
+        font-size: 1.2rem;
+        font-weight: bold;
+      }
       .card img {
         display: block;
         width: 100%;
@@ -135,13 +218,6 @@
         margin: 0;
         list-style: none;
       }
-      .grid-short iframe{
-        display: block;
-        width: 100%;
-        aspect-ratio:9/16;
-        border:0;
-        background:#080809;
-      }
       .services li {
         padding: 16px;
         border: 1px solid #30323a;
@@ -198,8 +274,20 @@
       <p class="role">VIDEO EDITOR / MOTION DESIGNER</p>
     </header>
     <main>
-      <h2>Portfolio</h2>
+      <div class="portfolio-head">
+        <h2>Portfolio</h2>
+        <button class="menu-btn" type="button" aria-label="Choose a portfolio category" aria-expanded="false" aria-controls="portfolio-menu">
+          <span></span><span></span><span></span>
+        </button>
+        <ul class="menu-list" id="portfolio-menu" hidden>
+          <li><button type="button" data-target="panel-long">Long-form documentary &amp; UI animation</button></li>
+          <li><button type="button" data-target="panel-short">Short-form cinematic effects &amp; UI animation</button></li>
+          <li><button type="button" data-target="panel-thumbs">Thumbnails: Photoshop &amp; Alight Motion</button></li>
+        </ul>
+      </div>
+      <p id="portfolio-hint">Open the menu to pick a category.</p>
 
+      <div class="panel" id="panel-long" hidden>
       <h3 class="group">Talking head long-form documentary &amp; UI animation</h3>
       <section class="grid" aria-label="Long-form documentary and UI animation">
         <article class="card">
@@ -227,17 +315,19 @@
           </video>
         </article>
       </section>
+      </div>
 
+      <div class="panel" id="panel-short" hidden>
       <h3 class="group">Short-form for personal brands: cinematic effects &amp; UI animation</h3>
       <section class="grid grid-short" aria-label="Short-form videos">
         <article class="card">
-          <iframe 
+          <iframe
             src="https://youtube.com/embed/s_40yicR81k"
-            title="Short-form video1"
-            loading ="lazy"
+            title="Short-form video 1"
+            loading="lazy"
             allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
             allowfullscreen
-            ></iframe>
+          ></iframe>
         </article>
         <article class="card">
           <video controls preload="metadata" poster="images/short-form-2.jpg">
@@ -258,7 +348,9 @@
           </video>
         </article>
       </section>
+      </div>
 
+      <div class="panel" id="panel-thumbs" hidden>
       <h3 class="group">YouTube thumbnails: Photoshop &amp; Alight Motion</h3>
       <section class="grid" aria-label="YouTube thumbnails">
         <article class="card"><img src="images/thumbnail-1.jpg" alt="YouTube thumbnail 1" /></article>
@@ -266,12 +358,59 @@
         <article class="card"><img src="images/thumbnail-3.jpg" alt="YouTube thumbnail 3" /></article>
         <article class="card"><img src="images/thumbnail-4.jpg" alt="YouTube thumbnail 4" /></article>
       </section>
+      </div>
     </main>
     <footer>
-      <a class="button" href="mailto:dennisnjuguna@proton.me?subject=Video%20editing%20project"
-        >Wanna get results like this?</a
-      >
-      <p>DM me: <a href="mailto:dennisnjuguna@proton.me">dennisnjuguna@proton.me</a></p>
+      <p class="cta">Wanna get results like this?</p>
+      <a class="button" href="mailto:dennisnjuguna@proton.me?subject=Video%20editing%20project">DM here</a>
+      <p><a href="mailto:dennisnjuguna@proton.me">dennisnjuguna@proton.me</a></p>
     </footer>
+    <script>
+      (function () {
+        var btn = document.querySelector('.menu-btn');
+        var list = document.getElementById('portfolio-menu');
+        var hint = document.getElementById('portfolio-hint');
+        var panels = document.querySelectorAll('.panel');
+        var items = list.querySelectorAll('button');
+
+        function setMenu(open) {
+          list.hidden = !open;
+          btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+
+        function stopMedia(panel) {
+          panel.querySelectorAll('video').forEach(function (v) { v.pause(); });
+          panel.querySelectorAll('iframe').forEach(function (f) { f.src = f.src; });
+        }
+
+        function show(id) {
+          panels.forEach(function (p) {
+            var on = p.id === id;
+            if (!on && !p.hidden) stopMedia(p);
+            p.hidden = !on;
+          });
+          items.forEach(function (i) {
+            i.setAttribute('aria-current', i.getAttribute('data-target') === id ? 'true' : 'false');
+          });
+          hint.hidden = true;
+          setMenu(false);
+          document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        btn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          setMenu(list.hidden);
+        });
+        items.forEach(function (i) {
+          i.addEventListener('click', function () { show(i.getAttribute('data-target')); });
+        });
+        document.addEventListener('click', function (e) {
+          if (!list.hidden && !list.contains(e.target)) setMenu(false);
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && !list.hidden) { setMenu(false); btn.focus(); }
+        });
+      })();
+    </script>
   </body>
 </html>
