@@ -57,6 +57,23 @@
       h2 {
         margin-top: 42px;
       }
+      .group {
+        margin: 32px 0 14px;
+        font-size: 1.15rem;
+      }
+      .grid-short {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      }
+      .grid-short video {
+        aspect-ratio: 9/16;
+      }
+      .card img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16/9;
+        object-fit: cover;
+        background: #080809;
+      }
       .grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -83,6 +100,28 @@
       footer {
         padding: 40px 0;
         color: #a8a9b0;
+      }
+      .intro {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+      }
+      .intro h1 {
+        margin: 0;
+      }
+      .avatar {
+        width: 96px;
+        height: 96px;
+        flex: none;
+        border-radius: 50%;
+        object-fit: cover;
+        background: #191a20;
+      }
+      .role {
+        margin: 14px 0 0;
+        text-align: center;
+        letter-spacing: 0.05em;
       }
       a:focus-visible {
         outline: 3px solid #fff;
@@ -145,50 +184,84 @@
   </head>
   <body>
     <header>
-      <p>VIDEO EDITOR</p>
-      <h1>Dennis Njuguna</h1>
-      <a class="button" href="mailto:dennisnjuguna@proton.me?subject=Video%20editing%20project"
-        >Contact me about a project</a
-      >
-      <p>Or email me directly: <a href="mailto:dennisnjuguna@proton.me">dennisnjuguna@proton.me</a></p>
+      <div class="intro">
+        <img class="avatar" src="images/dennis.jpg" alt="Dennis Njuguna" />
+        <h1>I'm Dennis Njuguna</h1>
+      </div>
+      <p class="role">VIDEO EDITOR / MOTION DESIGNER</p>
     </header>
     <main>
-      <h2>Selected work</h2>
-      <section class="grid" aria-label="Video editing Portfolio">
+      <h2>Portfolio</h2>
+
+      <h3 class="group">Talking head long-form documentary &amp; UI animation</h3>
+      <section class="grid" aria-label="Long-form documentary and UI animation">
         <article class="card">
-          <video controls preload="metadata" poster="images/project-1.jpg">
-            <source src="videos/project-1.mp4" type="video/mp4" />
+          <video controls preload="metadata" poster="images/long-form-1.jpg">
+            <source src="videos/long-form-1.mp4" type="video/mp4" />
             Your browser doesn't support video.
           </video>
-          <div class="details">
-            <h3>Brand Promo</h3>
-            <p>Editing. Color. Sound design</p>
-          </div>
         </article>
         <article class="card">
-          <video controls preload="metadata" poster="images/project-2.jpg">
-            <source src="videos/project-2.mp4" type="video/mp4" />
+          <video controls preload="metadata" poster="images/long-form-2.jpg">
+            <source src="videos/long-form-2.mp4" type="video/mp4" />
             Your browser doesn't support video.
           </video>
-          <div class="details">
-            <h3>Documentary Scene</h3>
-            <p>Story edit. Dialogue. Music</p>
-          </div>
         </article>
         <article class="card">
-          <video controls preload="metadata" poster="images/project-3.jpg">
-            <source src="videos/project-3.mp4" type="video/mp4" />
+          <video controls preload="metadata" poster="images/long-form-3.jpg">
+            <source src="videos/long-form-3.mp4" type="video/mp4" />
             Your browser doesn't support video.
           </video>
-          <div class="details">
-            <h3>Social Reel</h3>
-            <p>Short-form edit. captions. Reframing</p>
-          </div>
         </article>
+        <article class="card">
+          <video controls preload="metadata" poster="images/long-form-4.jpg">
+            <source src="videos/long-form-4.mp4" type="video/mp4" />
+            Your browser doesn't support video.
+          </video>
+        </article>
+      </section>
+
+      <h3 class="group">Short-form for personal brands: cinematic effects &amp; UI animation</h3>
+      <section class="grid grid-short" aria-label="Short-form videos">
+        <article class="card">
+          <video controls preload="metadata" poster="images/short-form-1.jpg">
+            <source src="videos/short-form-1.mp4" type="video/mp4" />
+            Your browser doesn't support video.
+          </video>
+        </article>
+        <article class="card">
+          <video controls preload="metadata" poster="images/short-form-2.jpg">
+            <source src="videos/short-form-2.mp4" type="video/mp4" />
+            Your browser doesn't support video.
+          </video>
+        </article>
+        <article class="card">
+          <video controls preload="metadata" poster="images/short-form-3.jpg">
+            <source src="videos/short-form-3.mp4" type="video/mp4" />
+            Your browser doesn't support video.
+          </video>
+        </article>
+        <article class="card">
+          <video controls preload="metadata" poster="images/short-form-4.jpg">
+            <source src="videos/short-form-4.mp4" type="video/mp4" />
+            Your browser doesn't support video.
+          </video>
+        </article>
+      </section>
+
+      <h3 class="group">YouTube thumbnails: Photoshop &amp; Alight Motion</h3>
+      <section class="grid" aria-label="YouTube thumbnails">
+        <article class="card"><img src="images/thumbnail-1.jpg" alt="YouTube thumbnail 1" /></article>
+        <article class="card"><img src="images/thumbnail-2.jpg" alt="YouTube thumbnail 2" /></article>
+        <article class="card"><img src="images/thumbnail-3.jpg" alt="YouTube thumbnail 3" /></article>
+        <article class="card"><img src="images/thumbnail-4.jpg" alt="YouTube thumbnail 4" /></article>
       </section>
     </main>
     <footer>
-      <p><a href="https://www.youtube.com/channel/UCIm5tpMUPvZf2ePPdGGZ5Jw">YouTube</a></p>
+      <a class="button" href="mailto:dennisnjuguna@proton.me?subject=Video%20editing%20project"
+        >Wanna get results like this?</a
+      >
+      <p>DM me: <a href="mailto:dennisnjuguna@proton.me">dennisnjuguna@proton.me</a></p>
     </footer>
   </body>
 </html>
