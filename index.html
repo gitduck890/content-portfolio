@@ -135,6 +135,13 @@
         margin: 0;
         list-style: none;
       }
+      .grid-short iframe{
+        display: block;
+        width: 100%;
+        aspect-ratio:9/16;
+        border:0;
+        background:#080809;
+      }
       .services li {
         padding: 16px;
         border: 1px solid #30323a;
@@ -224,10 +231,13 @@
       <h3 class="group">Short-form for personal brands: cinematic effects &amp; UI animation</h3>
       <section class="grid grid-short" aria-label="Short-form videos">
         <article class="card">
-          <video controls preload="metadata" poster="images/short-form-1.jpg">
-            <source src="https://youtube.com/shorts/s_40yicR81k?feature=share" />
-            Your browser doesn't support video.
-          </video>
+          <iframe 
+            src="https://youtube.com/shorts/s_40yicR81k?feature=share"
+            title="Short-form video1"
+            loading ="lazy"
+            allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+            allowfullscreen
+            ></iframe>
         </article>
         <article class="card">
           <video controls preload="metadata" poster="images/short-form-2.jpg">
