@@ -46,6 +46,9 @@
       h1 { text-shadow: 4px 4px 0 #4a3780; }
       .button { margin: 6px; }
       .whatsapp { background: #25d366; }
+      .grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 440px)); justify-content: center; }
+      .grid-short { grid-template-columns: repeat(auto-fit, minmax(140px, 240px)); gap: 14px; }
+      .grid-short video, .grid-short iframe { max-height: 75vh; }
     </style>
     <script>
       // Hide any video or thumbnail whose file can't load, and any section left empty.
@@ -124,8 +127,8 @@
             allowfullscreen
           ></iframe>
           <div class="details">
-            <h3>Short 1 unlisted</h3>
-            <p>Short video ideal for ig reels, tiktok and youtube.</p>
+            <h3>Short title 1</h3>
+            <p>Add a short description of this video.</p>
           </div>
         </article>
         <article class="card">
@@ -137,8 +140,8 @@
             allowfullscreen
           ></iframe>
           <div class="details">
-            <h3>Short 2</h3>
-            <p>Short video ideal for ig reels, tiktok and youtube.</p>
+            <h3>Short title 2</h3>
+            <p>Add a short description of this video.</p>
           </div>
         </article>
         <article class="card">
